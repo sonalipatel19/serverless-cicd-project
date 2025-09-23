@@ -2,6 +2,7 @@
 # Ref: aka.ms/functions-azure-monitor-python 
 # azure-monitor-opentelemetry 
 
+flask
 azure-functions
 requests
 python-dotenv
