@@ -20,7 +20,7 @@ steps:
     python -m pip install --upgrade pip
     pip install -r serverless_function_app/requirements.txt
     pytest tests/ --junitxml=test-results.xml
-  displayName: 'Install dependencies'
+  displayName: 'Install dependencies & run tests'
 
 - script: |
     zip -r $(Build.ArtifactStagingDirectory)/drop.zip *
