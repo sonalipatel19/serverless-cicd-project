@@ -1,10 +1,14 @@
-from flask import Flask, render_template_string
+from flask import Flask, jsonify, render_template_string
 import os
 
 app = Flask(__name__)
 
 @app.route("/")
-def home():
+def api_home():
+    return jsonify({"message": "hello world"})
+
+@app.route("/ui")
+def ui_home():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     index_path = os.path.join(base_dir, "serverless_function_app", "index.html")
 
