@@ -10,7 +10,7 @@ def api_home():
 @app.route("/ui")
 def ui_home():
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    index_path = os.path.join(base_dir, "serverless_function_app", "index.html")
+    index_path = os.path.join(base_dir, "index.html")
 
     with open(index_path, "r") as f:
         html_content = f.read()
