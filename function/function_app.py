@@ -39,7 +39,7 @@ def trigger_pipeline(pat):
 
 # HTTP-triggered Azure Function
 @app.function_name(name="TriggerDevOpsPipeline")
-@app.route(route="triggerpipeline")
+@app.route(route="triggerpipeline" , methods=["GET", "POST"])
 def main(req: func.HttpRequest) -> func.HttpResponse:
     logging.info("Azure Function received a request.")
 
