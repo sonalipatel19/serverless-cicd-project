@@ -33,15 +33,28 @@ steps:
 
 - task: PowerShell@2
   displayName: 'Notify Logic App via Gmail'
+  condition: always()  # run even if build failed
   inputs:
     targetType: 'inline'
     script: |
       $logicAppUrl = "https://prod-29.canadacentral.logic.azure.com:443/workflows/fb9cf7ae431e469c8c58eb9a1b9ba319/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=fGVj7VJ4KBWKi_vGU7mOnXHfXWKOY1nZWlecnrp3WaY"
+
+      # Get build status from environment variable
+      $status = $env:BUILD_STATUS
+      if ($status -eq "Succeeded") {
+          $statusMessage = "Build Succeeded"
+      } else {
+          $statusMessage = "Build Failed"
+      }
+
+      # Prepare JSON payload
       $body = @{
-          buildName = "$(Build.DefinitionName)"
-          status    = "$(Build.Status)"
-          url       = "$(Build.BuildUri)"
+          buildName = $env:BUILD_DEFINITIONNAME
+          status    = $statusMessage
+          url       = $env:BUILD_BUILDURI
       } | ConvertTo-Json
+
+      # Send POST request to Logic App
       Invoke-RestMethod -Uri $logicAppUrl -Method POST -Body $body -ContentType "application/json"
 
 
