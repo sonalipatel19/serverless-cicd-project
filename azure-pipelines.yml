@@ -31,13 +31,5 @@ steps:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)/drop.zip'
     ArtifactName: 'drop'
 
-- task: PowerShell@2
-  displayName: "Call Azure Function to trigger DevOps pipeline"
-  inputs:
-    targetType: 'inline'
-    script: |
-      $functionUrl = "https://serverlessfunction-dbb8gcdkdtftgndv.canadacentral-01.azurewebsites.net/api/triggerpipeline?code=$(FUNCTION_KEY)"
-      Write-Host "Calling Azure Function: $functionUrl"
-      $response = Invoke-RestMethod -Uri $functionUrl -Method Get
-      Write-Host "Response from Function: $response"
+
 
