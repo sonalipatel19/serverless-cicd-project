@@ -39,13 +39,23 @@ steps:
     script: |
       $logicAppUrl = "https://prod-29.canadacentral.logic.azure.com:443/workflows/fb9cf7ae431e469c8c58eb9a1b9ba319/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=fGVj7VJ4KBWKi_vGU7mOnXHfXWKOY1nZWlecnrp3WaY"
 
-      # Get build status from environment variable
+      # Get build status, fallback to "Unknown" if null
       $status = $env:BUILD_STATUS
-      if ($status.ToLower() -eq "Succeeded") {
+      if (-not $status) {
+          $status = $env:AGENT_JOBSTATUS  # alternative variable
+      }
+      if (-not $status) {
+          $status = "Unknown"
+      }
+
+      # Case-insensitive comparison
+      if ($status.ToLower() -eq "succeeded") {
           $statusMessage = "Build trigger successfully"
       } else {
           $statusMessage = "Build trigger failed"
       }
+
+      Write-Host "Build status detected: $status"
 
       # Prepare JSON payload
       $body = @{
