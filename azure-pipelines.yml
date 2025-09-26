@@ -41,7 +41,7 @@ steps:
 
       # Get build status from environment variable
       $status = $env:BUILD_STATUS
-      if ($status -eq "Succeeded") {
+      if ($status.ToLower() -eq "Succeeded") {
           $statusMessage = "Build trigger successfully"
       } else {
           $statusMessage = "Build trigger failed"
