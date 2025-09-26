@@ -2,15 +2,15 @@ import os
 import logging
 import requests
 import azure.functions as func
-from azure.identity import ManagedIdentityCredential, AzureCliCredential
+from azure.identity import ClientSecretCredential, AzureCliCredential
 from azure.keyvault.secrets import SecretClient
 
-# Detect Azure vs Local
-IN_AZURE = bool(os.getenv("WEBSITE_SITE_NAME"))  # reliable indicator
-
-if IN_AZURE:
-    # Always use Managed Identity in Azure
-    credential = ManagedIdentityCredential()
+if os.getenv("DEVOPS_PIPELINE"):  # environment variable set in pipeline
+    credential = ClientSecretCredential(
+        tenant_id=os.environ["AZURE_TENANT_ID"],
+        client_id=os.environ["AZURE_CLIENT_ID"],
+        client_secret=os.environ["AZURE_CLIENT_SECRET"]
+    )
 else:
     # Local dev uses Azure CLI login
     credential = AzureCliCredential()
