@@ -2,13 +2,12 @@ import os
 import logging
 import requests
 import azure.functions as func
-from azure.identity import DefaultAzureCredential, AzureCliCredential
+from azure.identity import ManagedIdentityCredential, AzureCliCredential
 from azure.keyvault.secrets import SecretClient
 
 # Detect environment (local vs Azure)
 if os.getenv("WEBSITE_INSTANCE_ID"):  # running in Azure
-    credential = DefaultAzureCredential(
-        exclude_cli_credential=True  # force Managed Identity in Azure
+    credential = ManagedIdentityCredential(
     )
 else:  # running locally
     credential = AzureCliCredential()
@@ -16,6 +15,7 @@ else:  # running locally
 # Key Vault config
 KEY_VAULT_NAME = os.environ.get("KEY_VAULT_NAME")
 KV_URL = f"https://{KEY_VAULT_NAME}.vault.azure.net/"
+client = SecretClient(vault_url=KV_URL, credential=credential)
 
 # Azure DevOps config
 ORG = "pasonali1995"                 # e.g., myorg
@@ -26,7 +26,6 @@ app = func.FunctionApp()
 
 def get_pat_from_keyvault():
     """Retrieve Azure DevOps PAT from Key Vault"""
-    client = SecretClient(vault_url=KV_URL, credential=credential)
     secret = client.get_secret("DEVOPS-PAT")
     return secret.value
 
