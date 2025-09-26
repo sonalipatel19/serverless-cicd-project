@@ -5,11 +5,14 @@ import azure.functions as func
 from azure.identity import ManagedIdentityCredential, AzureCliCredential
 from azure.keyvault.secrets import SecretClient
 
-# Detect environment (local vs Azure)
-if os.getenv("WEBSITE_INSTANCE_ID"):  # running in Azure
-    credential = ManagedIdentityCredential(
-    )
-else:  # running locally
+# Detect Azure vs Local
+IN_AZURE = bool(os.getenv("WEBSITE_SITE_NAME"))  # reliable indicator
+
+if IN_AZURE:
+    # Always use Managed Identity in Azure
+    credential = ManagedIdentityCredential()
+else:
+    # Local dev uses Azure CLI login
     credential = AzureCliCredential()
 
 # Key Vault config
