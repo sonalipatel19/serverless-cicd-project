@@ -21,9 +21,9 @@ KV_URL = f"https://{KEY_VAULT_NAME}.vault.azure.net/"
 client = SecretClient(vault_url=KV_URL, credential=credential)
 
 # Azure DevOps config
-ORG = "pasonali1995"                 # e.g., myorg
-PROJECT = "serverless-cicd-project"  # e.g., serverless-cicd-demo
-PIPELINE_ID = "21"                   # numeric pipeline ID
+ORG = "pasonali1995"                 
+PROJECT = "serverless-cicd-project" 
+PIPELINE_ID = "21"                   
 
 app = func.FunctionApp()
 
